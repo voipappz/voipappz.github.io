@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.voipappz.io https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloud.voipappz.io https://*.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://console.voipappz.com:9443 https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://console.voipappz.com:9443 https://*.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -258,8 +258,8 @@
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
 })();
 </script>
-    <script>window.voipappz = { portalUrl: "https://cloud.voipappz.io" };</script>
+    <script>window.voipappz = { portalUrl: "https://console.voipappz.com:9443" };</script>
     <chat-widget></chat-widget>
-    <script src="https://cloud.voipappz.io/widget/chat-widget.js"></script>
+    <script src="https://console.voipappz.com:9443/chat-widget.js"></script>
 </body>
 </html>
