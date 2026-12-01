@@ -47,9 +47,12 @@ runs, and (Enterprise) holds the full source code. Trusted since 2015.
   shared hosted control system; no server is created per sign-up. Access
   starts only after VoipAppz staff approve the request. PRO and Enterprise
   sign-ups are requests that staff follow up.
+- The sign-up form is a section of the home page (`index.html#signup`); the
+  edition buttons under Editions open it with that edition chosen.
 - Not built yet: the sign-up backend (recording a request, the emailed code,
-  staff approval). Until it exists, a page may collect the answers but must
-  say plainly that nothing was sent.
+  staff approval). Until it exists, the form's last button opens the
+  visitor's own email app with the request addressed to VoipAppz, and the
+  page says the request is sent only when they send that email.
 - Undecided: payment; whether approval ever becomes automatic.
 - The installer repository linked from the home page is private today, so its
   `curl` commands do not work for a visitor outside the organization.
