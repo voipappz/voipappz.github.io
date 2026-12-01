@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.voipappz.io https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloud.voipappz.io https://*.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get a test account — VoipAppz</title>
+    <meta name="description" content="Ask for a VoipAppz test account in four steps: who you are, what you need, a code from your email, and what happens next." />
+    <link rel="canonical" href="https://voipappz.com/signup.html" />
+    <!-- Not indexed until the sign-up service answers (SIGNUP_ENDPOINT below). -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#FDAE98" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/legal.css" />
+    <style>
+      /* The sign-up form. Everything else comes from legal.css. */
+      :root { --cream: #FFF8EC; --ink: #000; --ink-soft: rgb(0 0 0 / .72); --line: rgb(0 0 0 / .18); --yellow: #FFF56E; --teal: #3CC39B; --teal-ink: #0d5c45; --red: #b42318; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      ::selection { background: var(--yellow); color: var(--ink); }
+      [hidden] { display: none !important; }
+      html { scroll-padding-top: 5.5rem; }
+      main { padding-top: 2.75rem; }
+      h1 { margin-top: 0; text-wrap: balance; }
+      .lede { font-size: 1.0625rem; margin: 0 0 1.75rem; max-width: 38rem; }
+
+      .preview { display: flex; gap: .75rem; align-items: flex-start; margin: 0 0 1.5rem; padding: .75rem 1rem; background: #fff; border: 2.5px dashed var(--ink); border-radius: 1rem; font-size: .9375rem; color: var(--ink); }
+      .preview svg { flex: none; margin-top: .2rem; }
+
+      .steps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; counter-reset: step; }
+      .steps li { counter-increment: step; display: flex; align-items: center; gap: .5rem; min-width: 0; margin: 0; font-weight: 600; font-size: .875rem; color: var(--ink-soft); }
+      .steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-size: .8125rem; font-weight: 800; color: var(--ink); }
+      .steps li[aria-current="step"] { color: var(--ink); }
+      .steps li[aria-current="step"]::before { background: var(--ink); color: #fff; }
+      .steps li.done::before { content: ""; background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1rem no-repeat; }
+      .steps span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      form.card { margin: 0; padding: 1.75rem 1.75rem 1.5rem; }
+      fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+      fieldset[hidden] { display: none; }
+      legend { padding: 0; font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; line-height: 1.2; }
+      .help { margin: .35rem 0 1.25rem; color: var(--ink-soft); font-size: .9375rem; }
+      .fields { display: grid; gap: 1rem; }
+      .two { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+      label, .label { display: block; font-weight: 600; font-size: .9375rem; color: var(--ink); margin-bottom: .35rem; }
+      .opt-note { font-weight: 400; color: var(--ink-soft); }
+      input[type="text"], input[type="email"], select { width: 100%; min-height: 48px; padding: .65rem .85rem; font: 400 1rem/1.3 var(--font-body); color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: .85rem; caret-color: var(--teal-ink); }
+      select { appearance: none; padding-right: 2.5rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .85rem center / 1rem no-repeat; }
+      input::placeholder { color: rgb(0 0 0 / .55); }
+      input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+      input[aria-invalid="true"] { border-color: var(--red); background: #fff5f4; }
+      .err { margin: .35rem 0 0; font-size: .875rem; font-weight: 600; color: var(--red); }
+      .err:empty { margin: 0; }
+
+      .editions { display: grid; gap: .6rem; }
+      .edition { position: relative; display: grid; grid-template-columns: auto 1fr; gap: .15rem .85rem; align-items: start; padding: .9rem 1rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 1rem; cursor: pointer; }
+      .edition input { position: absolute; opacity: 0; pointer-events: none; }
+      .edition .dot { grid-row: span 2; width: 1.25rem; height: 1.25rem; margin-top: .2rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+      .edition b { font-family: var(--font-heading); font-weight: 800; font-size: 1.0625rem; }
+      .edition small { display: block; font-size: .875rem; color: var(--ink-soft); line-height: 1.5; }
+      .edition:hover { box-shadow: 3px 3px 0 0 var(--ink); }
+      .edition:has(input:checked) { background: var(--yellow); box-shadow: 3px 3px 0 0 var(--ink); }
+      .edition:has(input:checked) .dot { background: var(--ink); box-shadow: inset 0 0 0 3px #fff; }
+      .edition:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+      .code { width: 100%; max-width: 15rem; font: 600 1.5rem/1 var(--mono) !important; letter-spacing: .35em; text-align: center; }
+      .linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .linkish:disabled { color: var(--ink-soft); text-decoration: none; cursor: default; }
+
+      .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+      .actions .spacer { flex: 1 1 auto; }
+      button.btn-pill { border: 0; cursor: pointer; font-family: var(--font-body); }
+      button.btn-pill:disabled { opacity: .5; cursor: progress; transform: none; box-shadow: none; }
+      .back { min-height: 44px; background: none; border: 0; padding: 0 .25rem; font: 600 .9375rem var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+      .summary { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 0 0 1.25rem; font-size: .9375rem; }
+      .summary dt { color: var(--ink-soft); }
+      .summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+      .next { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+      .next li { color: var(--ink); }
+      .cmd { margin: .5rem 0; background: var(--yellow); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 1rem; padding: .9rem 1rem; font: 400 .875rem/1.6 var(--mono); }
+      .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .cmd .p { font-weight: 700; user-select: none; }
+      .muted { color: var(--ink-soft); font-size: .9375rem; }
+      .after { margin-top: 2rem; font-size: .9375rem; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        fieldset.enter { animation: step .18s cubic-bezier(.16, 1, .3, 1); }
+      }
+      @keyframes step { from { opacity: .4; transform: translateX(.75rem); } }
+      @media (max-width: 34rem) {
+        form.card { padding: 1.25rem 1.1rem 1.1rem; box-shadow: 4px 4px 0 0 #000; }
+        main { padding-top: 1.75rem; }
+        h1 { font-size: 1.875rem; }
+        .lede { font-size: 1rem; margin-bottom: 1.1rem; }
+        .preview { margin-bottom: 1rem; padding: .6rem .8rem; font-size: .875rem; line-height: 1.5; }
+        .steps { display: flex; gap: .4rem; }
+        .steps li { flex: none; }
+        .steps li[aria-current="step"] { flex: 1 1 auto; }
+        .steps li:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .help { margin-bottom: 1rem; }
+        .summary { grid-template-columns: 1fr; gap: 0; }
+        .summary dd { margin-bottom: .5rem; }
+      }
+    </style>
+    <script src="/consent.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header"><div class="bar"><a href="/" class="brand-oval" aria-label="VoipAppz home"><img src="/images/badge.svg" alt="" width="34" height="34" />VOIPAPPZ</a><a href="mailto:nir@voipappz.com?subject=VoipAppz%20inquiry" class="btn-pill">Talk to us</a></div></header>
+    <main id="main">
+      <h1>Get a VoipAppz test account</h1>
+      <p class="lede">Four short steps. A person on our team reviews every request before an account is opened.</p>
+
+      <p class="preview" id="preview" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
+        <span><strong>Preview.</strong> Nothing is sent yet. For an account today, email <a href="mailto:nir@voipappz.com?subject=Lite%20test%20instance">nir@voipappz.com</a>.</span>
+      </p>
+
+      <ol class="steps" id="steps" aria-label="Sign-up steps">
+        <li aria-current="step"><span>About you</span></li>
+        <li><span>What you need</span></li>
+        <li><span>Confirm email</span></li>
+        <li><span>Next steps</span></li>
+      </ol>
+
+      <form class="card" id="signup" novalidate>
+        <fieldset data-step="0">
+          <legend>About you</legend>
+          <p class="help">We use your work email to send a confirmation code and, once approved, your login.</p>
+          <div class="fields">
+            <div class="two">
+              <div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err" /><p class="err" id="name-err"></p></div>
+              <div><label for="company">Company</label><input type="text" id="company" name="company" autocomplete="organization" required aria-describedby="company-err" /><p class="err" id="company-err"></p></div>
+            </div>
+            <div><label for="email">Work email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="email-err" placeholder="you@company.com" /><p class="err" id="email-err"></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend>What you need</legend>
+          <p class="help">Every edition has the same features. They differ in where the control system and the voice nodes run.</p>
+          <div class="fields">
+            <div role="radiogroup" aria-labelledby="edition-label" aria-describedby="edition-err">
+              <span class="label" id="edition-label">Edition</span>
+              <div class="editions">
+                <label class="edition"><input type="radio" name="edition" value="lite" checked /><span class="dot" aria-hidden="true"></span><b>Hosted Lite</b><small>We host it for you, with every feature. Connect your product and a carrier and test real calls. Free while you test.</small></label>
+                <label class="edition"><input type="radio" name="edition" value="pro" /><span class="dot" aria-hidden="true"></span><b>PRO</b><small>Voice nodes on servers at your site, managed from our hosted control system. We install and verify each node.</small></label>
+                <label class="edition"><input type="radio" name="edition" value="enterprise" /><span class="dot" aria-hidden="true"></span><b>Enterprise</b><small>Everything self-hosted in your environment, with the full source code.</small></label>
+              </div>
+              <p class="err" id="edition-err"></p>
+            </div>
+            <div class="two">
+              <div>
+                <label for="users">Users to start with</label>
+                <select id="users" name="users"><option value="1-10">1 to 10</option><option value="11-50">11 to 50</option><option value="51-200">51 to 200</option><option value="200+">More than 200</option></select>
+              </div>
+              <div>
+                <label for="region">Where your calls are <span class="opt-note">(for latency)</span></label>
+                <select id="region" name="region"><option value="europe">Europe</option><option value="middle-east">Middle East</option><option value="north-america">North America</option><option value="other">Somewhere else</option></select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Confirm your email</legend>
+          <p class="help" id="code-help"><span id="code-sent">We sent a 6-digit code to</span> <strong id="code-to"></strong>. It expires in 15 minutes.</p>
+          <div>
+            <label for="code">Code</label>
+            <input type="text" id="code" name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="code-err code-note" />
+            <p class="err" id="code-err"></p>
+            <p class="muted" id="code-note">In this preview no email is sent; type any six digits.</p>
+          </div>
+          <p class="muted">No code? <button type="button" class="linkish" id="resend">Send it again</button> · <button type="button" class="linkish" id="change-email">Use a different email</button></p>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend id="done-title">Request received</legend>
+          <p class="help" id="done-help"></p>
+          <dl class="summary" id="summary"></dl>
+          <ol class="next" id="next"></ol>
+          <div id="install" hidden>
+            <p class="label">Installing a voice node</p>
+            <p class="muted" id="install-why"></p>
+            <pre class="cmd"><code><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/voipappz/installer/main/install.sh | sh</code></pre>
+            <p class="muted">It works once your account is approved; we send what you need with the approval.</p>
+          </div>
+        </fieldset>
+
+        <div class="actions" id="actions">
+          <button type="button" class="back" id="back" hidden>Back</button>
+          <span class="spacer"></span>
+          <button type="submit" class="btn-pill" id="next-btn">Continue</button>
+        </div>
+      </form>
+
+      <p class="after">Questions first? <a href="mailto:nir@voipappz.com?subject=VoipAppz%20inquiry">Email nir@voipappz.com</a> or call <a href="tel:+97233723999">+972-3-372-3999</a>. We use what you send only to answer your request; see the <a href="/privacy.html">privacy policy</a>.</p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Help and legal"><a href="/">Home</a><a href="https://voipappz.com/#support" rel="noopener">Help center</a><a href="mailto:support@voipappz.com?subject=VoipAppz%20support" rel="noopener">Open a ticket</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="/accessibility.html">Accessibility</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
+      <p>© 2026 VoipAppz · <a href="mailto:nir@voipappz.com">nir@voipappz.com</a> · <a href="tel:+97233723999">+972-3-372-3999</a></p>
+    </footer>
+    <script>
+      // The sign-up service. Empty: the page is a preview and sends nothing.
+      // When set, it must accept POST {step, ...answers} and answer JSON
+      // {ok: true} or {ok: false, field, message}, and must be allowed by
+      // connect-src in the policy above.
+      var SIGNUP_ENDPOINT = "";
+
+      (function () {
+        var form = document.getElementById("signup");
+        var sets = form.querySelectorAll("fieldset");
+        var stepItems = document.getElementById("steps").children;
+        var back = document.getElementById("back");
+        var next = document.getElementById("next-btn");
+        var step = 0;
+        var LABELS = ["Continue", "Send me a code", "Confirm", ""];
+        var EDITIONS = {
+          lite: { name: "Hosted Lite", title: "Request received", help: "A person on our team reviews it before your account is opened.", steps: ["We check the request and approve your account on our hosted system.", "You get an email with your login and your account key.", "Connect a carrier and place your first test call."], install: "On Lite everything runs on our system. Later, to handle calls on your own server, you add a voice node with this command." },
+          pro: { name: "PRO", title: "Request received", help: "An engineer contacts you to plan your nodes.", steps: ["We agree where your voice nodes run and how many.", "We approve your account on our hosted control system.", "We install and verify each node with you, then you place a real call."], install: "Each voice node is installed on your server with this command." },
+          enterprise: { name: "Enterprise", title: "Request received", help: "We contact you to plan the self-hosted install.", steps: ["We agree the servers, domain and access rules in your environment.", "We install the control system and the first voice node with your team.", "You get the source code and the operating procedures."], install: false }
+        };
+        var REGIONS = { "europe": "Europe", "middle-east": "Middle East", "north-america": "North America", "other": "Somewhere else" };
+        var USERS = { "1-10": "1 to 10", "11-50": "11 to 50", "51-200": "51 to 200", "200+": "More than 200" };
+
+        function $(id) { return document.getElementById(id); }
+        function val(id) { return $(id).value.trim(); }
+        function setErr(id, msg) {
+          var input = $(id), err = $(id + "-err");
+          if (err) err.textContent = msg || "";
+          if (input) { if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+          return !msg;
+        }
+
+        function show(n, focus) {
+          step = n;
+          sets.forEach(function (s) {
+            var on = Number(s.dataset.step) === n;
+            s.hidden = !on;
+            s.classList.toggle("enter", on);
+          });
+          Array.prototype.forEach.call(stepItems, function (li, i) {
+            li.classList.toggle("done", i < n);
+            if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+          });
+          back.hidden = n === 0 || n === 3;
+          $("actions").hidden = n === 3;
+          next.textContent = LABELS[n];
+          if (n === 2) $("code-to").textContent = val("email");
+          if (n === 3) result();
+          if (focus !== false) {
+            var target = n === 3 ? $("done-title") : sets[n].querySelector("input:not([type=radio]), input[type=radio]:checked");
+            if (n === 3) target.setAttribute("tabindex", "-1");
+            if (target) target.focus({ preventScroll: true });
+            var top = document.getElementById("steps").getBoundingClientRect().top;
+            if (top < 80 || top > innerHeight * .5) document.getElementById("steps").scrollIntoView({ block: "start" });
+          }
+        }
+
+        function checkStep(n) {
+          if (n === 0) {
+            var ok = setErr("name", val("name") ? "" : "Enter your name.");
+            ok = setErr("company", val("company") ? "" : "Enter your company, or your own name if it is just you.") && ok;
+            var email = val("email");
+            var emailMsg = !email ? "Enter your work email." : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "This email is not complete. Check it has a name, an @ and a domain." : "";
+            ok = setErr("email", emailMsg) && ok;
+            if (!ok) form.querySelector("[aria-invalid=true]").focus();
+            return ok;
+          }
+          if (n === 2) {
+            var good = setErr("code", /^\d{6}$/.test(val("code")) ? "" : "Enter the 6 digits from the email.");
+            if (!good) $("code").focus();
+            return good;
+          }
+          return true;
+        }
+
+        function answers() {
+          var e = form.querySelector("input[name=edition]:checked").value;
+          return { name: val("name"), company: val("company"), email: val("email"), edition: e, users: $("users").value, region: $("region").value, code: val("code") };
+        }
+
+        // Stubbed until SIGNUP_ENDPOINT is set: every step succeeds locally.
+        function send(n) {
+          if (!SIGNUP_ENDPOINT) return Promise.resolve({ ok: true });
+          return fetch(SIGNUP_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ step: n }, answers())) })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return { ok: false, message: "We could not reach the sign-up service. Check your connection and try again." }; });
+        }
+
+        function result() {
+          var a = answers(), ed = EDITIONS[a.edition];
+          $("done-title").textContent = ed.title;
+          $("done-help").textContent = SIGNUP_ENDPOINT ? ed.help : ed.help + " (Preview: nothing was sent.)";
+          var dl = $("summary"); dl.innerHTML = "";
+          [["Name", a.name], ["Company", a.company], ["Email", a.email], ["Edition", ed.name], ["Users", USERS[a.users]], ["Calls in", REGIONS[a.region]]].forEach(function (p) {
+            var dt = document.createElement("dt"), dd = document.createElement("dd");
+            dt.textContent = p[0]; dd.textContent = p[1]; dl.append(dt, dd);
+          });
+          var ol = $("next"); ol.innerHTML = "";
+          ed.steps.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+          $("install").hidden = !ed.install;
+          if (ed.install) $("install-why").textContent = ed.install;
+        }
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!checkStep(step)) return;
+          next.disabled = true;
+          var label = next.textContent;
+          next.textContent = step === 1 ? "Sending…" : "Checking…";
+          send(step).then(function (res) {
+            next.disabled = false; next.textContent = label;
+            if (!res.ok) {
+              var field = res.field || (step === 2 ? "code" : step === 0 ? "email" : null);
+              if (field && $(field)) { setErr(field, res.message || "Check this and try again."); $(field).focus(); }
+              else $("edition-err").textContent = res.message || "Something went wrong. Try again.";
+              return;
+            }
+            show(step + 1);
+          });
+        });
+
+        back.addEventListener("click", function () { show(step - 1); });
+        $("change-email").addEventListener("click", function () { show(0, false); $("email").focus(); $("email").select(); });
+        $("resend").addEventListener("click", function () {
+          var b = this; b.disabled = true; b.textContent = SIGNUP_ENDPOINT ? "Sent. Check your inbox" : "Preview: nothing sent";
+          setTimeout(function () { b.disabled = false; b.textContent = "Send it again"; }, 30000);
+        });
+        ["name", "company", "email", "code"].forEach(function (id) {
+          $(id).addEventListener("input", function () { if ($(id).getAttribute("aria-invalid")) setErr(id, ""); });
+        });
+        $("code").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); });
+        if (SIGNUP_ENDPOINT) { $("preview").hidden = true; $("code-note").hidden = true; }
+        else $("code-sent").textContent = "Once the service is live, a 6-digit code goes to";
+      })();
+    </script>
+    <script>window.voipappz = { portalUrl: "https://cloud.voipappz.io" };</script>
+    <chat-widget></chat-widget>
+    <script src="https://cloud.voipappz.io/widget/chat-widget.js"></script>
+  </body>
+</html>
